@@ -46,7 +46,7 @@
 | GitHub Stars | 40,000+ (벡터 DB 중 1위, 2025년 말 기준) |
 | 가격 (Zilliz) | Serverless / Dedicated 티어 제공, Free Tier 포함 (최신 가격은 공식 사이트 참조) |
 
-**강점.** 가장 많은 인덱스 알고리즘을 지원하여 워크로드 특성에 맞는 최적 구성이 가능합니다. Compute, Storage, Metadata가 분리된 마이크로서비스 아키텍처로 각 컴포넌트를 독립적으로 스케일링할 수 있습니다. GPU 가속(NVIDIA CAGRA)을 통한 대규모 인덱싱 성능이 탁월하며, VDBBench 벤치마크에서 가장 낮은 p50 레이턴시를 기록했습니다. Milvus 2.5부터 BM25 기반 네이티브 Full-text Search가 추가되어, 별도 Elasticsearch 연동 없이 키워드+벡터 하이브리드 검색이 가능합니다. 2.5–2.6 버전에서 72% 메모리 절감, 100K collections 지원 등 대폭 개선되었습니다.
+**강점.** 가장 많은 인덱스 알고리즘을 지원하여 워크로드 특성에 맞는 최적 구성이 가능합니다. Compute, Storage, Metadata가 분리된 마이크로서비스 아키텍처로 각 컴포넌트를 독립적으로 스케일링할 수 있습니다. GPU 가속(NVIDIA CAGRA)을 통한 대규모 인덱싱 성능이 탁월하며, VDBBench 벤치마크에서 가장 낮은 p50 레이턴시를 기록했습니다. Milvus 2.5부터 BM25 기반 네이티브 Full-text Search가 추가되어, 별도 Elasticsearch 연동 없이 키워드+벡터 하이브리드 검색이 가능합니다. Milvus 2.6은 RaBitQ 1비트 양자화로 메모리를 72% 줄였고, 단일 클러스터에서 최대 10만 개 collection을 지원합니다. 72%는 개발사가 100만 벡터, 768차원으로 측정한 예비 벤치마크 값입니다([Milvus 2.6 소개](https://milvus.io/blog/introduce-milvus-2-6-built-for-scale-designed-to-reduce-costs.md)).
 
 **약점.** 분산 아키텍처의 복잡성이 높습니다. Kubernetes 환경에서 etcd, MinIO, Pulsar(또는 Kafka) 등 다수의 의존성을 운영해야 하며, 소규모 팀에게는 부담이 큽니다. 학습 곡선이 가파르며, SQL이 아닌 자체 API를 사용해야 합니다. Standalone 모드와 Cluster 모드 간 마이그레이션이 단순하지 않습니다.
 
@@ -67,7 +67,7 @@
 | GitHub Stars | 27,000+ (2025년 말 기준) |
 | 가격 (Cloud) | Free 티어 영구 무료, Hybrid Cloud / Custom Private Cloud 옵션 (최신 가격은 공식 사이트 참조) |
 
-**강점.** Rust 기반으로 메모리 안전성과 성능이 우수합니다. 특히 복잡한 메타데이터 필터링이 벡터 검색과 통합되어 실행되며(post-filter가 아닌 integrated filter), 다중 조건 검색이 필요한 엔터프라이즈 시나리오에 적합합니다. Docker 단일 컨테이너로 간단히 시작할 수 있어 개발자 경험이 좋습니다. 1GB 영구 무료 티어 제공. 2025년에 네이티브 Full-text Filtering(다국어 토큰화, 스테밍, 구문 매칭)이 추가되어 기본적인 키워드 검색이 가능해졌습니다.
+**강점.** Rust 기반으로 메모리 안전성과 성능이 우수합니다. 특히 복잡한 메타데이터 필터링이 벡터 검색과 통합되어 실행되며(post-filter가 아닌 integrated filter), 다중 조건 검색이 필요한 엔터프라이즈 시나리오에 적합합니다. Docker 단일 컨테이너로 간단히 시작할 수 있어 개발자 경험이 좋습니다. Qdrant Cloud는 1GB RAM과 4GB 디스크를 갖춘 단일 노드 클러스터를 기한 없이 무료로 제공합니다([Qdrant Pricing](https://qdrant.tech/pricing/)). 2025년에 네이티브 Full-text Filtering(다국어 토큰화, 스테밍, 구문 매칭)이 추가되어 기본적인 키워드 검색이 가능해졌습니다.
 
 **약점.** 클러스터링(Sharding)이 상대적으로 새로운 기능이며, Milvus만큼 대규모 분산 환경에서 검증된 사례가 적습니다. Full-text Filtering이 추가되었으나 BM25 수준의 본격적인 하이브리드 키워드+벡터 검색이 필요하면 Weaviate나 Elasticsearch 수준에는 미치지 못하므로 별도 시스템 연동을 검토해야 할 수 있습니다. 고카디널리티 필드에서 복잡한 필터를 적용하면 쿼리 성능이 저하될 수 있습니다.
 
@@ -90,7 +90,7 @@
 
 **강점.** 내장 하이브리드 검색으로 Dense Vector + BM25 Sparse Vector를 단일 쿼리로 결합 가능. Vectorizer 모듈을 통해 데이터 입력 시 자동 임베딩 생성이 가능하며, v1.30부터 Generative Search 모듈로 검색→LLM 답변 생성까지 DB 내부에서 처리합니다. Knowledge Graph 구조로 객체 간 관계를 모델링할 수 있어 복잡한 도메인에 적합합니다.
 
-**약점.** 그래프 기능의 오버헤드로 인해 순수 벡터 검색 벤치마크에서는 Milvus, Qdrant보다 느립니다. 1억 벡터 이상에서 메모리와 컴퓨트 소비가 급증합니다. 무료 체험 기간이 14일로 가장 짧으며, 가격 구조(AIU, Weaviate의 과금 단위인 AI Unit 기반)가 다소 복잡합니다.
+**약점.** 그래프 기능의 오버헤드로 인해 순수 벡터 검색 벤치마크에서는 Milvus, Qdrant보다 느립니다. 벡터 수가 늘면 메모리와 컴퓨트 소비가 빠르게 증가하므로, 대규모 도입 전에 자체 벤치마크로 확인해야 합니다. 무료 체험 기간이 14일로 가장 짧으며, 가격 구조(AIU, Weaviate의 과금 단위인 AI Unit 기반)가 다소 복잡합니다.
 
 ---
 
@@ -109,7 +109,7 @@
 | GitHub Stars | 24,000+ (2025년 말 기준) |
 | 가격 | 오픈소스 무료, Chroma Cloud (크레딧 기반, 무료 크레딧 제공) |
 
-**강점.** `pip install chromadb` 한 줄로 즉시 사용 가능. 임베딩 모델 내장으로 별도 임베딩 서비스 없이 문서 저장→검색이 가능합니다. 2025년 Rust 재작성으로 기존 Python 대비 4배 빠른 읽기/쓰기 성능. LangChain, LlamaIndex와의 통합이 가장 간단합니다.
+**강점.** `pip install chromadb` 한 줄로 즉시 사용 가능. 임베딩 모델 내장으로 별도 임베딩 서비스 없이 문서 저장→검색이 가능합니다. Chroma 1.0은 핵심 엔진을 Rust로 재작성해, 로컬 실행 기준 일반적인 쓰기와 질의 작업이 4배 빨라졌다고 개발사가 밝혔습니다([Chroma 1.0.0](https://www.trychroma.com/project/1.0.0)). LangChain, LlamaIndex와의 통합이 가장 간단합니다.
 
 **약점.** 프로덕션 대규모 워크로드용이 아닙니다. 10만 벡터 이상에서 성능이 저하되며, HA(High Availability), 엔터프라이즈 보안 기능이 미비합니다. 엔터프라이즈 지원 패키지가 없으며, 커뮤니티 포럼에 의존해야 합니다. 프로토타입→프로덕션 전환 시 다른 DB로 마이그레이션이 필요합니다.
 
@@ -151,7 +151,7 @@
 | 주요 기능 | Aggregation Pipeline 기반 $vectorSearch 스테이지, ANN + ENN(Exact) 검색, 메타데이터 사전 필터링, Scalar/Binary Quantization, Search Nodes (워크로드 격리), Automated Embedding (자동 임베딩 생성) |
 | 가격 | Atlas 구독에 포함. Search Nodes 별도 과금 (최신 가격은 공식 사이트 참조) |
 
-**강점.** 이미 MongoDB를 사용하는 팀이라면 추가 인프라 없이 벡터 검색을 시작할 수 있습니다. Document 모델 특성상 벡터와 메타데이터를 같은 도큐먼트에 저장하여 데이터 동기화 문제가 없습니다. Search Nodes를 통해 벡터 검색 워크로드를 별도 노드로 격리하여 운영 DB에 영향 없이 쿼리 수행이 가능합니다. 15.3M 벡터(2048차원)에서 Quantization 적용 시 50ms 미만 레이턴시, 90–95% recall 달성.
+**강점.** 이미 MongoDB를 사용하는 팀이라면 추가 인프라 없이 벡터 검색을 시작할 수 있습니다. Document 모델 특성상 벡터와 메타데이터를 같은 도큐먼트에 저장하여 데이터 동기화 문제가 없습니다. Search Nodes를 통해 벡터 검색 워크로드를 별도 노드로 격리하여 운영 DB에 영향 없이 쿼리 수행이 가능합니다. MongoDB 공식 벤치마크는 voyage-3-large 임베딩 1,530만 개(2048차원)에 양자화를 적용했을 때 정확도 90–95%를 유지하면서 질의 지연 50ms 미만을 기록했습니다([MongoDB Vector Search 벤치마크 결과](https://www.mongodb.com/docs/vector-search/benchmark/results/)).
 
 **약점.** Atlas(클라우드 관리형)에서만 Vector Search가 제공되며, Self-managed MongoDB에서는 사용 불가. 엔터프라이즈 규모 비용이 높습니다. 전용 벡터 DB(Milvus, Qdrant) 대비 ANN 알고리즘 다양성과 튜닝 옵션이 제한적입니다.
 
@@ -189,14 +189,14 @@
 | 인덱스 알고리즘 | HNSW (Lucene 기반), int8_hnsw (기본값, ES 9.0+), int4_hnsw, bbq_hnsw (Better Binary Quantization) |
 | 최대 차원 | 4,096 (동적 매핑), 수동 설정 시 더 높은 값 가능 |
 | 거리 메트릭 | Cosine (기본값), L2, Dot Product, Max Inner Product |
-| 주요 기능 | knn 검색 옵션 + knn DSL 쿼리 (8.12+), Hybrid Search (knn + BM25 + Retriever), semantic_text 필드 (자동 임베딩), Inference API (내장 모델 배포), ELSER (Elastic Learned Sparse EncodeR), BBQ/Scalar/Binary Quantization, GPU 가속 인덱싱 (NVIDIA cuVS, Tech Preview, ES 9.3 예정²) |
+| 주요 기능 | knn 검색 옵션 + knn DSL 쿼리 (8.12+), Hybrid Search (knn + BM25 + Retriever), semantic_text 필드 (자동 임베딩), Inference API (내장 모델 배포), ELSER (Elastic Learned Sparse EncodeR), BBQ/Scalar/Binary Quantization, GPU 가속 인덱싱 (NVIDIA cuVS, 9.4 GA, Enterprise 구독²) |
 | 가격 | OSS 무료, Elastic Cloud 사용량 기반 |
 
 > ¹ 2024년 9월부터 AGPLv3가 추가되어 트리플 라이선스 체계. Free OSS 버전은 AGPLv3, Basic 이상 바이너리 릴리스는 Elastic License 2.0이 적용됩니다. Elastic License 2.0은 호스팅 서비스 제공 시 제한이 있어 완전한 오픈소스와 차이가 있습니다.
 
-> ² GPU 가속(NVIDIA cuVS)은 2025년 기준 Tech Preview 상태이며, ES 9.3(2026년 초 예정)에서 정식 GA가 계획되어 있습니다. 프로덕션 사용 시 상태를 확인해야 합니다.
+> ² GPU 가속 인덱싱(NVIDIA cuVS)은 9.3에서 Tech Preview로 출시되었고 9.4(2026-05)에서 GA되었습니다([What's new in Elastic 9.4](https://discuss.elastic.co/t/what-s-new-in-elastic-9-4/386175)). Enterprise 구독이 필요하고, Linux x86_64와 float 요소 타입의 hnsw, int8_hnsw 인덱스에만 적용됩니다([GPU 벡터 인덱싱 문서](https://www.elastic.co/docs/solutions/search/vector/gpu-vector-indexing)).
 
-**강점.** 10년 이상 대규모 프로덕션에서 검증된 운영 성숙도. 기존 Elasticsearch 클러스터에 벡터 기능을 추가하면 검증된 안정성, 모니터링 도구, 장애 패턴을 그대로 활용할 수 있습니다. Dense + Sparse 벡터를 결합한 하이브리드 검색이 가장 성숙하며, 8.x 시리즈에서 sub-50ms kNN 쿼리를 달성했습니다. BBQ(Better Binary Quantization)로 메모리 사용량을 약 95% 절감(최대 32배 압축) 가능.
+**강점.** 10년 이상 대규모 프로덕션에서 검증된 운영 성숙도. 기존 Elasticsearch 클러스터에 벡터 기능을 추가하면 검증된 안정성, 모니터링 도구, 장애 패턴을 그대로 활용할 수 있습니다. Dense + Sparse 벡터를 결합한 하이브리드 검색이 가장 성숙하며, BBQ(Better Binary Quantization)는 float32 차원을 비트로 줄여 메모리 사용량을 약 95% 절감합니다([Elastic Search Labs, BBQ](https://www.elastic.co/search-labs/blog/better-binary-quantization-lucene-elasticsearch)).
 
 **약점.** 벡터 검색만을 위해 Elasticsearch를 새로 도입하는 것은 비효율적입니다. 리소스 오버헤드가 크고, 운영 복잡성이 높기 때문입니다. HNSW 그래프 빌드가 연산 집약적이어서 대량 벡터 인덱싱 시 시간이 오래 걸립니다. dense_vector 필드는 aggregation이나 sorting을 지원하지 않습니다. 라이선스 구조가 트리플 라이선스(AGPLv3/SSPL/ELv2)로 복잡하여, 호스팅 서비스를 제공하려는 경우 법적 검토가 필요합니다.
 
@@ -220,10 +220,10 @@
 
 **pgvector의 경쟁 포지션.**
 
-1. **80%의 실제 워크로드에 충분.** 대부분의 엔터프라이즈 AI 워크로드는 수십억 벡터가 아닌 수백만–수천만 벡터 규모이며, 이 범위에서 pgvector(+pgvectorscale)는 전용 벡터 DB와 경쟁력 있는 성능을 보입니다.
-2. **TCO 절감 60–80%.** 별도 벡터 DB를 운영하면 DB 구독료 + 기존 관계형 DB(메타데이터 저장용) + 동기화 인프라 + 운영 인력이 필요합니다. pgvector는 이 모든 것을 단일 PostgreSQL 인스턴스로 해결합니다. 실제 마이그레이션 사례에서 연간 TCO 60–80% 절감이 보고되고 있습니다.
+1. **대다수 실제 워크로드에 충분.** 대부분의 엔터프라이즈 AI 워크로드는 수십억 벡터가 아닌 수백만–수천만 벡터 규모이며, 이 범위에서 pgvector(+pgvectorscale)는 전용 벡터 DB와 경쟁력 있는 성능을 보입니다.
+2. **TCO 절감.** 별도 벡터 DB를 운영하면 DB 구독료 + 기존 관계형 DB(메타데이터 저장용) + 동기화 인프라 + 운영 인력이 필요합니다. pgvector는 이 모든 것을 단일 PostgreSQL 인스턴스로 해결합니다. 절감 폭은 기존 구성과 규모에 따라 크게 다르므로 자사 구성으로 산정해야 합니다.
 3. **운영 전문성 재활용.** PostgreSQL DBA를 찾는 데는 며칠이면 충분하지만, Weaviate나 Milvus 전문가를 찾기는 극히 어렵습니다. 백업, 모니터링, 보안, HA 등 30년간 축적된 PostgreSQL 운영 패턴을 그대로 적용할 수 있습니다.
-4. **실제 마이그레이션 트렌드.** 한 온라인 식료품 유통사(2025년 5월)가 Elasticsearch에서 PostgreSQL + pgvector로 전환하여 스토리지/인덱싱 비용 80% 절감, zero-result 검색 6% 감소를 달성. 한 웹 크롤링 API 스타트업은 Pinecone에서 pgvector로, 한 LLM 게이트웨이 오픈소스 프로젝트는 별도 벡터 DB에서 PostgreSQL(Supabase/pgvector)로 전환하여 비용 절감과 운영 통합을 실현했습니다.
+4. **실제 마이그레이션 트렌드.** 한 온라인 식료품 유통사(2025년 5월)가 Elasticsearch에서 PostgreSQL + pgvector로 전환하여 스토리지와 인덱싱 비용을 줄이고 검색 결과가 없는 질의를 줄였다고 공개했습니다. 한 웹 크롤링 API 스타트업은 Pinecone에서 pgvector로, 한 LLM 게이트웨이 오픈소스 프로젝트는 별도 벡터 DB에서 PostgreSQL(Supabase/pgvector)로 전환하여 비용 절감과 운영 통합을 실현했습니다.
 
 ---
 
@@ -286,7 +286,7 @@
 
 ### A1.3.3 성능 벤치마크 요약
 
-50M 벡터(768차원, Cohere Dataset) 기준, 99% Recall 목표 시:
+50M 벡터(768차원, Cohere Dataset) 기준, 99% Recall 목표 시([Tiger Data, pgvector vs Qdrant](https://www.tigerdata.com/blog/pgvector-vs-qdrant), [Tiger Data, pgvector vs Pinecone](https://www.tigerdata.com/blog/pgvector-vs-pinecone)):
 
 | 솔루션 | QPS | p95 Latency | 비용 대비 | 출처 |
 |---|---|---|---|---|
@@ -344,7 +344,7 @@
 객관적 판단을 위해 pgvector의 한계도 명확히 정리합니다.
 
 1. **수십억 벡터 + 수천 QPS.** 단일 PostgreSQL 인스턴스의 수직 확장에는 한계가 있습니다. Citus를 통한 수평 확장이 가능하지만, Milvus의 네이티브 분산 아키텍처에 비해 복잡도가 높습니다.
-2. **GPU 가속이 필수인 경우.** pgvector는 CPU 기반(SIMD 최적화)이며, NVIDIA GPU 가속은 지원하지 않습니다. 대규모 인덱스 빌드에 GPU가 필요하면 Milvus(CAGRA)를 검토해야 합니다. Elasticsearch의 cuVS GPU 가속은 2025년 기준 Tech Preview 상태이므로 프로덕션 사용 시 GA 여부를 확인해야 합니다.
+2. **GPU 가속이 필수인 경우.** pgvector는 CPU 기반(SIMD 최적화)이며, NVIDIA GPU 가속은 지원하지 않습니다. 대규모 인덱스 빌드에 GPU가 필요하면 Milvus(CAGRA)나 Elasticsearch(cuVS, 9.4 GA, Enterprise 구독 필요)를 검토해야 합니다.
 3. **네이티브 하이브리드 검색(Dense + Sparse).** pgvector는 SQL WHERE 절과 벡터 검색을 결합할 수 있지만, BM25 등 Sparse Vector 기반 키워드 검색을 벡터 검색과 통합하려면 추가 구성이 필요합니다. Weaviate, Elasticsearch, 그리고 최근 네이티브 Full-text Search를 추가한 Milvus(2.5+)가 이 영역에서 우위에 있습니다.
 4. **서버리스/자동 스케일링.** Pinecone처럼 트래픽에 따라 자동으로 스케일업/다운하는 기능은 없습니다. 직접 인프라를 프로비저닝해야 합니다.
 5. **ORM 지원 미비.** Prisma 등 주요 ORM에서 pgvector와 파티셔닝을 완전히 지원하지 않아 Workaround가 필요할 수 있습니다 (2025년 9월 기준).
@@ -360,7 +360,7 @@
 | **최적 시나리오** | 벡터가 주요 워크로드, 수십억 규모, 최극단 성능 | 벡터가 기존 데이터와 통합, 수천만 규모, 운영 단순성 |
 | **TCO** | 높음 (DB 구독 + 관계형 DB + 동기화) | 낮음 (단일 DB) |
 | **운영 복잡도** | 높음 (별도 시스템 학습/운영) | 낮음 (기존 DBA 스킬 활용) |
-| **성능 상한** | 더 높음 (전용 최적화) | 충분 (80% 워크로드 커버) |
+| **성능 상한** | 더 높음 (전용 최적화) | 충분 (대다수 워크로드 커버) |
 | **데이터 일관성** | 별도 동기화 필요 | 단일 트랜잭션 보장 |
 | **인재 확보** | 어려움 | 용이 (PostgreSQL 생태계) |
 
@@ -369,7 +369,7 @@
 1. **"새 DB를 배우지 않아도 됩니다".** SQL로 벡터 검색. 기존 PostgreSQL 스킬 100% 활용.
 2. **"데이터가 한 곳에 있습니다".** 벡터 + 메타데이터 + 비즈니스 데이터가 동일 DB. 동기화 문제 원천 제거.
 3. **"검증된 엔터프라이즈 기능".** 백업, PITR, 복제, HA, 보안, 모니터링. 30년간 축적된 PostgreSQL 생태계 전체 활용.
-4. **"비용이 0원".** pgvector는 오픈소스. 라이선스 비용 없음. TCO 60–80% 절감.
+4. **"비용이 0원".** pgvector는 오픈소스. 라이선스 비용 없음. 별도 벡터 DB 구독과 동기화 인프라 비용이 사라집니다.
 5. **"규모가 커지면 확장 가능".** pgvectorscale(StreamingDiskANN)로 50M+ 벡터까지. 정말 부족하면 그때 전용 DB를 검토해도 늦지 않습니다.
 6. **"금융 규제에 적합".** On-premise 배포, ACID 트랜잭션, 데이터 주권 보장. 금융감독원 규제 대응 가능.
 

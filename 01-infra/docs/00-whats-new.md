@@ -39,7 +39,7 @@ PAIF는 VCF를 기반으로 동작하므로, 플랫폼 레벨 변화가 AI 운�
 | **Native S3 Object Storage** | S3 호환 오브젝트 스토리지 (**9.1.x Tech Preview**) | 데이터 레이크/학습셋 저장 용도로 활용 전망. **프로덕션 비적용** |
 | **CrowdStrike EDR 연동 복구** | 클린룸에서 복구 워크로드 스캔 후 운영 복귀 | AI 데이터/모델 자산 랜섬웨어 복구 강화 |
 
-> **Broadcom 발표 수치 (보수적 해석 필요):** 인텔리전트 메모리 티어링으로 서버비용 최대 약 40%↓, vSAN ESA 압축과 중복제거로 스토리지 TCO 약 39%↓, 대규모 AI K8s 운영비 최대 약 46%↓. 모두 "up to"(최대) 값이며 **Broadcom 내부 추정과 테스트(2026년 4월) 기준으로 변경될 수 있습니다.** **실제 효과는 워크로드, 사용률, 환경에 따라 달라지며 고객 실측 검증이 필요합니다.**
+> **Broadcom 발표 수치 (보수적 해석 필요):** [VCF 9.1 보도자료(2026-05-05)](https://investors.broadcom.com/news-releases/news-release-details/broadcom-announces-vmware-cloud-foundation-91-enabling-secure) 기준으로 인텔리전트 메모리 티어링으로 서버비용 최대 약 40%↓, vSAN ESA 압축과 중복제거로 스토리지 TCO 약 39%↓, 대규모 AI K8s 운영비 최대 약 46%↓. 모두 "up to"(최대) 값이며 **Broadcom 내부 추정과 테스트(2026년 4월) 기준으로 변경될 수 있습니다.** **실제 효과는 워크로드, 사용률, 환경에 따라 달라지며 고객 실측 검증이 필요합니다.**
 
 ---
 

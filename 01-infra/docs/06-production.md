@@ -236,7 +236,7 @@ Artifact Mirroring Tool은 **PAIS Services 패키지와 NVIDIA GPU Operator 구�
 | `helm.ngc.nvidia.com` | GPU Operator Helm 차트 |
 | `registry.k8s.io` | Node Feature Discovery |
 
-흐름은 **미러 호스트에서 `vcf pais amt pull`로 아티팩트를 가져와 오프라인 반입 → 내부망에서 `vcf pais amt push`로 내부 Harbor에 적재 → 모델 갤러리(`vcf pais models`) 적재 → Supervisor에 PAIS 설치**입니다. 용량 경계는 플랫폼 Harbor 프로젝트 **20GB**(PAIS 아티팩트)이며 모델 갤러리와 NIM 이미지는 별도 산정합니다(6.9.2절). Artifact Mirroring Tool이 서명과 다이제스트를 자동 검증한다는 공식 근거는 없으므로, 반입 아티팩트의 무결성과 공급망 점검은 **운영자가 수행하는 별도 절차**입니다(6.9.2절 보안 가이드 딥링크).
+흐름은 **미러 호스트에서 `vcf pais amt pull`로 아티팩트를 가져와 오프라인 반입 → 내부망에서 `vcf pais amt push`로 내부 Harbor에 적재 → 모델 갤러리(`vcf pais models`) 적재 → Supervisor에 PAIS 설치**입니다. 용량 경계는 플랫폼 Harbor 프로젝트 **20GB**(PAIS 아티팩트, [Broadcom TechDocs](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-0/private-ai-foundation-9-x/deploying-private-ai-foundation-with-nvidia/installing-and-configuring-private-ai-services/upload-the-private-ai-services-components-to-a-disconnected-environment.html))이며 모델 갤러리와 NIM 이미지는 별도 산정합니다(6.9.2절). Artifact Mirroring Tool이 서명과 다이제스트를 자동 검증한다는 공식 근거는 없으므로, 반입 아티팩트의 무결성과 공급망 점검은 **운영자가 수행하는 별도 절차**입니다(6.9.2절 보안 가이드 딥링크).
 
 > **실행 런북은 [문서 10 10.1.8절](10-operations.md)** 에 있습니다. 선행조건, 절차 단계 표, `docker login`, `vcf pais amt pull/push`, `vcf pais models` 명령 예시, Supervisor 설치까지의 엔드투엔드 실행은 Day-2 운영으로 이전했습니다. 이 절은 "왜, 무엇을, 어디로"를, 문서 10은 "어떻게 실행하나"를 다룹니다.
 

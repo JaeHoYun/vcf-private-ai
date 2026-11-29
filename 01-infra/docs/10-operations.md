@@ -139,7 +139,7 @@ Artifact Mirroring Tool은 **PAIS Services 패키지와 NVIDIA GPU Operator 구�
 
 **선행조건** ([같은 출처](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-0/private-ai-foundation-9-x/deploying-private-ai-foundation-with-nvidia/installing-and-configuring-private-ai-services/upload-the-private-ai-services-components-to-a-disconnected-environment.html)):
 
-1. PAIS용 **Harbor 프로젝트 사전 생성**. 플랫폼 Harbor 프로젝트는 PAIS 아티팩트용으로 **20GB**가 필요합니다(모델 갤러리/NIM 이미지는 별도 산정).
+1. PAIS용 **Harbor 프로젝트 사전 생성**. 플랫폼 Harbor 프로젝트는 PAIS 아티팩트용으로 **20GB**가 필요합니다([Broadcom TechDocs](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-0/private-ai-foundation-9-x/deploying-private-ai-foundation-with-nvidia/installing-and-configuring-private-ai-services/upload-the-private-ai-services-components-to-a-disconnected-environment.html)). 모델 갤러리와 NIM 이미지는 별도로 산정합니다.
 2. **로컬 Ubuntu 패키지 저장소** 미러 + 인덱스 파일.
 3. `pais` 플러그인이 포함된 **VCF Consumption CLI**.
 4. bastion/admin 호스트에 **Docker 설치**.
